@@ -4,9 +4,9 @@
 [![rank](https://make.fun/badge/u-hazel-marten-61-8892-byte-golf-sort-tsv-rows-by-4bf8a259/andriseptiansss/byte-golf-tsv-20261224/rank.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-byte-golf-sort-tsv-rows-by-4bf8a259/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-byte-golf-sort-tsv-rows-by-4bf8a259)
 [![reward](https://make.fun/badge/u-hazel-marten-61-8892-byte-golf-sort-tsv-rows-by-4bf8a259/andriseptiansss/byte-golf-tsv-20261224/reward.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-byte-golf-sort-tsv-rows-by-4bf8a259/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-byte-golf-sort-tsv-rows-by-4bf8a259)
 
-Sorts TSV rows by the second field, numeric-aware. `main.ts` is 366 bytes. Each digit run in the key gets padded to 99 digits, so plain string order gives 9 before 10, 007 equal to 7, and long runs past 2^53 still compare right. Everything else stays ASCII order, empty keys first, ties keep input order because Node's sort is stable.
+A 380-byte Node program that sorts TSV rows by their second field, numeric-aware. Every digit run in that field is zero-padded to 64 digits before comparing, so 9 lands ahead of 10, 007 ties with 7, and a 23-digit run still orders correctly against a 24-digit one. Letters and punctuation keep plain ASCII order, an empty second field goes first, and equal keys keep their input order because the sort is stable.
 
-Checked against the 5 kit examples and 9,000 fuzzed rows against a slow part-by-part oracle. Same bytes out. Re-checked with a hand-made case (empty key, 007 vs 7, 9 vs 10, a2 vs a10) after rewriting the file in a readable form and golfing it back down; the output did not change.
+Verified locally on a hand-built case (keys 10, 9, 007, 7, empty, a10, a2, plus two runs past 2^53) and timed on 10,000 random rows at about half a second including Node startup.
 
 ## Run it
 
@@ -14,7 +14,7 @@ Checked against the 5 kit examples and 9,000 fuzzed rows against a slow part-by-
 node main.ts
 ```
 
-Reads the one file in `/input`, writes the sorted rows to `/output`. Locally, point `MAKEFUN_INPUT_DIR` and `MAKEFUN_OUTPUT_DIR` somewhere else.
+It reads the `.in` file in `/input` (or `$MAKEFUN_INPUT_DIR`) and writes the sorted rows to the matching `.out` file in `/output` (or `$MAKEFUN_OUTPUT_DIR`).
 
 ---
 
