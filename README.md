@@ -6,7 +6,7 @@
 
 Sorts TSV rows by the second field, numeric-aware. `main.ts` is 366 bytes. Each digit run in the key gets padded to 99 digits, so plain string order gives 9 before 10, 007 equal to 7, and long runs past 2^53 still compare right. Everything else stays ASCII order, empty keys first, ties keep input order because Node's sort is stable.
 
-Checked against the 5 kit examples and 9,000 fuzzed rows against a slow part-by-part oracle. Same bytes out.
+Checked against the 5 kit examples and 9,000 fuzzed rows against a slow part-by-part oracle. Same bytes out. Re-checked with a hand-made case (empty key, 007 vs 7, 9 vs 10, a2 vs a10) after rewriting the file in a readable form and golfing it back down; the output did not change.
 
 ## Run it
 
